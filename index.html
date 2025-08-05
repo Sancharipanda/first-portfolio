@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c63ff;
+            --dark: #333;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        section {
+            padding: 80px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            position: relative;
+            color: var(--primary);
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255,255,255,0.9);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            background-color: rgba(255,255,255,0.98);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(135deg, rgba(108,99,255,0.1) 0%, rgba(255,255,255,1) 100%);
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-text h1 span {
+            color: var(--primary);
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(108,99,255,0.2);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(108,99,255,0.3);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+            margin-left: 15px;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .social-icons {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 50%;
+            color: var(--primary);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-5px);
+            color: white;
+            background-color: var(--primary);
+        }
+        
+        /* About Section */
+        #about {
+            background-color: white;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--gray);
+        }
+        
+        .about-skills {
+            margin-top: 30px;
+        }
+        
+        .skill-category {
+            margin-bottom: 20px;
+        }
+        
+        .skill-category h4 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skill-tag {
+            padding: 5px 15px;
+            background-color: var(--light);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+        
+        .skill-tag.primary {
+            background-color: rgba(108,99,255,0.1);
+            color: var(--primary);
+        }
+        
+        .about-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .about-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+        
+        /* Projects Section */
+        #projects {
+            background-color: var(--light);
+        }
+        
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+        
+        .project-info {
+            padding: 20px;
+        }
+        
+        .project-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .project-info p {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .project-tag {
+            padding: 3px 10px;
+            font-size: 0.7rem;
+            border-radius: 20px;
+            background-color: var(--light);
+        }
+        
+        .project-links a {
+            margin-right: 10px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .project-links a:hover {
+            color: var(--dark);
+        }
+        
+        /* Contact Section */
+        #contact {
+            background-color: white;
+        }
+        
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(108,99,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .contact-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .contact-text p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .contact-form {
+            flex: 1;
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108,99,255,0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(108,99,255,0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .footer-content p {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links li {
+            margin: 0 15px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .footer-social a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content,
+            .about-content,
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero-text,
+            .about-text,
+            .contact-info,
+            .contact-form {
+                text-align: center;
+                margin-bottom: 50px;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+            
+            .contact-item {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 20px 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(108,99,255,0.3);
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background-color: var(--dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Portfolio</a>
+                <ul class="nav-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Hi, I'm <span>Sanchari Panda</span></h1>
+                    <p>Enthusiastic and detail-oriented BCA graduate with a 
+strong foundation in programming, database 
+management, and software development. Skilled in 
+languages like java, python, and SQL, with hands-on 
+experience in building web and desktop applications. 
+Eager to contribute technical expertise and problem
+solving abilities to a dynamic it team..</p>
+                    <div class="buttons">
+                        <a href="#projects" class="btn">View Work</a>
+                        <a href="#contact" class="btn btn-outline">Contact Me</a>
+                        <a href="resume.pdf" class="btn" download>📄Download Resume</a>
+                    </div>
+                    <div class="social-icons">
+                        <a href="https://github.com/Sancharipanda"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/sanchari-panda-56b643290?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i></a>
+                        
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="img.jpg.jpg" alt="Professional headshot of Sanchari Panda" />
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Who am I?</h3>
+                    <p> Hi, I’m Sanchari Panda, a passionate and curious BCA student from Centurion University, I love turning creative ideas into real-world digital solutions.I'm looking forward to exciting opportunities where I can build, collaborate, and innovate.
+
+</p>
+                    <p>Currently exploring fields like web development, app design, and software engineering. I am always eager to learn new technologies and grow as a developer.I'm skilled in languages like Java, Python, C++, HTML, CSS, JavaScript, and have hands-on experience working with MySQL for backend development. 
+</p>
+                    
+                    <div class="about-skills">
+                        <div class="skill-category">
+                            <h4>Frontend</h4>
+                            <div class="skills-list">
+                                <span class="skill-tag primary">HTML</span>
+                                <span class="skill-tag primary">CSS</span>
+                                <span class="skill-tag primary">JavaScript</span>
+                                <span class="skill-tag primary">React</span>
+                                <span class="skill-tag primary">java</span>
+                                <span class="skill-tag primary">python</span>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <h4>Backend</h4>
+                            <div class="skills-list">
+                                <span class="skill-tag">Node.js</span>
+                                <span class="skill-tag">Express</span>
+                                <span class="skill-tag">MongoDB</span>
+                                <span class="skill-tag">SQL</span>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <h4>Tools & Others</h4>
+                            <div class="skills-list">
+                                <span class="skill-tag">Git</span>
+                                <span class="skill-tag">Docker</span>
+                                <span class="skill-tag">AWS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="img.jpg" alt="Sanchari" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-container">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4de9213c-52e8-408c-aca2-00d9601431ba.png" alt="Dashboard interface of e-commerce analytics platform with charts and metrics displays" />
+                    </div>
+                    <div class="project-info">
+                        <h3>E-commerce Analytics Dashboard</h3>
+                        <p>A comprehensive analytics platform for e-commerce businesses to track sales, customer behavior, and inventory in real-time.</p>
+                        <div class="project-tags">
+                            <span class="project-tag"></span>
+                            <span class="project-tag"></span>
+                            <span class="project-tag"></span>
+                            <span class="project-tag"></span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" target="_blank"></a>
+                            <a href="#" target="_blank"></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="data:image/jpeg;base64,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" alt="Responsive Restaurant Website" />
+                    </div>
+                    <div class="project-info">
+                        <h3>Responsive Restaurant Website</h3>
+                        <p>A responsive restaurant website dynamically adjusts its layout and content to fit various screen sizes, from desktops to smartphones, ensuring a seamless user experience across all devices.</p>
+                        <div class="project-tags">
+                            <span class="project-tag"></span>
+                            <span class="project-tag"></span>
+                            <span class="project-tag"></span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" target="_blank"></a>
+                            <a href="#" target="_blank"></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/130f7b63-ccca-4afb-acff-82815891ab96.png" alt="UI design system showing component library with buttons, forms, and navigation elements" />
+                    </div>
+                    <div class="project-info">
+                        <h3>Design System Library</h3>
+                        <p>A modular UI component library that ensures design consistency across large-scale web applications with accessibility in mind.</p>
+                        <div class="project-tags">
+                            <span class="project-tag"></span>
+                            <span class="project-tag"></span>
+                            <span class="project-tag"></span>
+                            <span class="project-tag"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Let's talk about your project</h3>
+                    <p>Feel free to reach out if you're looking for a developer, have a question, or just want to connect.</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p>sancharipanda4@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Phone</h4>
+                            <p>+91 8457968461</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Location</h4>
+                            <p>Bhubaneswar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" placeholder="Subject">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 Sanchari. All rights reserved.</p>
+                <ul class="footer-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-dribbble"></i></a>
+                </div>
+                <p>Made with ❤️ by  Sanchari</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                navLinks.classList.remove('active');
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Back to Top Button
+        const backToTop = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Form Submission
+        const contactForm = document.querySelector('form');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Here you would typically send the form data to a server
+            // For this example, we'll just show an alert
+            alert('Thank you for your message! I will get back to you soon.');
+            contactForm.reset();
+        });
+        
+        // Animate elements when they come into view
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.hero-content, .about-content, .project-card, .contact-container');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Set initial styles for animated elements
+        document.querySelectorAll('.hero-content, .about-content, .project-card, .contact-container').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(50px)';
+            element.style.transition = 'all 0.6s ease';
+        });
+        
+        // Run the animation function on load and scroll
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>
+
+
+
